@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deepak Singh Solanki</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f7f4;
+      --text: #1a1a1a;
+      --muted: #888;
+      --accent: #2d5016;
+      --accent-light: #e8f0df;
+      --border: #e0dbd3;
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(249,247,244,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.3s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.4s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border-radius: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #444;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .about-details { display: flex; flex-direction: column; gap: 1rem; }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .detail-row span:first-child { color: var(--muted); font-weight: 500; }
+    .detail-row span:last-child { color: var(--text); font-weight: 400; }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .skill-card h4 {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 2rem;
+      color: #444;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .project-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: var(--accent-light);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: #666;
+      font-weight: 300;
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover { gap: 0.5rem; }
+
+    /* CERTIFICATIONS */
+    .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .cert-item:hover { border-color: var(--accent); }
+
+    .cert-info h4 { font-size: 1rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .cert-info span { font-size: 0.85rem; color: var(--muted); }
+
+    .cert-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-text p {
+      font-size: 1.05rem;
+      color: #555;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .contact-link-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-light);
+      border-radius: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero, section { padding: 5rem 1.5rem 3rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Deepak Singh Solanki</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">B.Tech CSE (AI/ML) · VIT Bhopal</span>
+      <h1>Building <em>intelligent</em> tools for the AI era.</h1>
+      <p class="hero-desc">I'm Deepak — a Computer Science student specializing in AI/ML, focused on LLM workflows, data annotation pipelines, and practical machine learning applications.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="fade-in">
+      <p class="section-label">Who I am</p>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>I'm a third-year B.Tech student in Computer Science with a specialization in Artificial Intelligence and Machine Learning at VIT Bhopal University, expected to graduate in 2027.</p>
+        <p>My focus lies in building practical AI tools — from LLM post-training pipelines and data annotation systems to computer vision applications. I enjoy working at the intersection of research and real-world engineering.</p>
+        <p>I'm currently looking for opportunities to contribute to AI research, data workflows, and LLM development projects.</p>
+      </div>
+      <div class="about-details">
+        <div class="detail-row">
+          <span>Degree</span>
+          <span>B.Tech Computer Science (AI/ML)</span>
+        </div>
+        <div class="detail-row">
+          <span>University</span>
+          <span>VIT Bhopal University</span>
+        </div>
+        <div class="detail-row">
+          <span>Graduation</span>
+          <span>2027</span>
+        </div>
+        <div class="detail-row">
+          <span>Location</span>
+          <span>India</span>
+        </div>
+        <div class="detail-row">
+          <span>Focus</span>
+          <span>AI/ML, LLMs, Data Workflows</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="fade-in">
+      <p class="section-label">What I work with</p>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">C++</span>
+          <span class="tag">Java</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>AI / ML</h4>
+        <div class="skill-tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Data Annotation</span>
+          <span class="tag">RLHF</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>Libraries & Frameworks</h4>
+        <div class="skill-tags">
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">NLTK</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>Tools</h4>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">MATLAB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="fade-in">
+      <p class="section-label">What I've built</p>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-number">01</div>
+        <h3>Prompt Quality Evaluator</h3>
+        <p>A tool that evaluates LLM prompts on clarity, specificity, context, and tone — scoring them out of 10 with actionable feedback. Includes gibberish detection and real-word ratio analysis.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">NLTK</span>
+          <span class="tag">TextBlob</span>
+        </div>
+        <a href="https://github.com/Deepak-Solanki04/Projects" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-number">02</div>
+        <h3>Instruction-Response Dataset Builder</h3>
+        <p>A human annotation tool replicating real-world RLHF pipelines. Users annotate instruction-response pairs with quality ratings and export datasets as CSV or JSON for LLM fine-tuning.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Pandas</span>
+        </div>
+        <a href="https://github.com/Deepak-Solanki04/Projects" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-number">03</div>
+        <h3>Smart Attendance System</h3>
+        <p>A facial recognition-based attendance system that automates record-keeping using real-time image processing, significantly reducing manual effort in academic settings.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+        </div>
+        <a href="https://github.com/Deepak-Solanki04" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-number">04</div>
+        <h3>Image Edge Detector</h3>
+        <p>An academic computer vision project implementing edge detection algorithms including Canny and Sobel filters for real-time image processing and analysis.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+        </div>
+        <a href="https://github.com/Deepak-Solanki04/image-edge-detector" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="fade-in">
+      <p class="section-label">Credentials</p>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="cert-list fade-in">
+      <div class="cert-item">
+        <div class="cert-info">
+          <h4>Machine Learning Specialization</h4>
+          <span>Coursera · DeepLearning.AI & Stanford University</span>
+        </div>
+        <span class="cert-badge">Completed</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="fade-in">
+      <p class="section-label">Get in touch</p>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-grid fade-in">
+      <div class="contact-text">
+        <p>I'm open to internship opportunities, collaborative projects, and AI/ML roles. Feel free to reach out via email or connect on GitHub.</p>
+        <a href="mailto:singhdeepak8439@gmail.com" class="btn btn-primary">Send an Email</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:singhdeepak8439@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div style="font-weight:500">Email</div>
+            <div style="font-size:0.8rem;color:var(--muted)">singhdeepak8439@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://github.com/Deepak-Solanki04" target="_blank" class="contact-link">
+          <div class="contact-link-icon">⌥</div>
+          <div>
+            <div style="font-weight:500">GitHub</div>
+            <div style="font-size:0.8rem;color:var(--muted)">Deepak-Solanki04</div>
+          </div>
+        </a>
+        <a href="tel:+919548770079" class="contact-link">
+          <div class="contact-link-icon">☏</div>
+          <div>
+            <div style="font-weight:500">Phone</div>
+            <div style="font-size:0.8rem;color:var(--muted)">+91 95487 70079</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designed & built by Deepak Singh Solanki · 2026</p>
+  </footer>
+
+  <script>
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
